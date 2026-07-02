@@ -13,31 +13,31 @@ This repository contains a production-grade, CPU-only candidate ranking engine f
 The ranking engine uses **6 independent sub-scorers** combined via weighted sum, designed to avoid the known traps in the dataset (keyword stuffers, honeypots, consulting-only backgrounds):
 
 ```
-┌─────────────────────────────────────────────────────┐
+┌─────────────────────────────────────────────────────-┐
 │                  GATE FILTERS                        │
 │  1. Honeypot Detection (impossible profiles)         │
 │  2. Keyword-Stuffer Trap (non-tech title + AI skills)│
 │  3. Zero Technical Fit (no relevant signals)         │
-└──────────────────────┬──────────────────────────────┘
+└──────────────────────┬──────────────────────────────-┘
                        ▼
-┌─────────────────────────────────────────────────────┐
-│              6-DIMENSIONAL SCORING                   │
-│                                                      │
-│  Technical Fit (40%)  │ Career Trajectory (25%)      │
-│  • 3-tier skill match │ • Product vs consulting cos  │
+┌───────────────────────────────────────────────────--──┐
+│              6-DIMENSIONAL SCORING                    │
+│                                                       │
+│  Technical Fit (40%)  │ Career Trajectory (25%)       │
+│  • 3-tier skill match │ • Product vs consulting cos   │
 │  • Description NLP    │ • Title progression           │
 │  • Production signals │ • Role-type classification    │
 │                       │                               │
 │  Experience (15%)     │ Behavioral Signals (12%)      │
 │  • 5-9yr sweet spot   │ • Platform recency            │
 │  • Graduated falloff  │ • Response rate               │
-│                       │ • GitHub activity              │
+│                       │ • GitHub activity             │
 │                       │                               │
 │  Logistics (8%)       │                               │
 │  • Location matching  │                               │
 │  • Notice period      │                               │
 │  • Work mode          │                               │
-└─────────────────────────────────────────────────────┘
+└────────────────────────────────────────────────────--─┘
 ```
 
 ### Key Design Decisions
@@ -123,8 +123,8 @@ python validate_submission.py team_antigravity.csv
 |-----------|-------|--------|
 | Runtime | ≤ 5 minutes | ~90 seconds |
 | Memory | ≤ 16 GB | < 1 GB |
-| Compute | CPU only | ✅ Pure Python, no GPU |
-| Network | Offline | ✅ Zero API calls |
+| Compute | CPU only | Pure Python, no GPU |
+| Network | Offline | Zero API calls |
 | Disk | ≤ 5 GB | < 500 MB |
 
 ---
