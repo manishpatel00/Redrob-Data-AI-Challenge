@@ -1,0 +1,85 @@
+# Redrob Hackathon — Submission Metadata
+# Filled template for the Intelligent Candidate Discovery & Ranking Challenge
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "Manish Kumar"
+
+primary_contact:
+  name: "Manish Kumar"
+  email: "manishpatel953249@gmail.com"
+  phone: "+91-XXXXXXXXXX"  # Fill in your phone number
+
+team_members:
+  - name: "Manish Kumar"
+    email: "manishpatel953249@gmail.com"
+    role: "AI/ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/YOUR_USERNAME/redrob-candidate-ranking"
+# TODO: Replace with your actual GitHub repo URL
+
+sandbox_link: "https://colab.research.google.com/YOUR_NOTEBOOK_LINK"
+# TODO: Replace with your actual Colab/HuggingFace Spaces link
+
+reproduce_command: "python rank.py candidates.jsonl team_antigravity.csv"
+# Runs end-to-end in <90 seconds on CPU with <1GB RAM, no network.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "MacBook"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.14"
+  os: "macOS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Gemini"
+  - "Claude"
+
+ai_usage_summary: |
+  Used Gemini (Antigravity IDE) and Claude for iterative code development,
+  debugging, and architecture discussion. The ranking algorithm design,
+  scoring weights, honeypot detection heuristics, and JD analysis were
+  done through collaborative human-AI engineering. No candidate data
+  was sent to any hosted LLM. The ranking code is pure Python with
+  zero external API calls.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Multi-dimensional heuristic ranking engine with 6 independent sub-scorers:
+  (1) Technical Fit — weighted skill matching across 3 tiers (core/nice-to-have/domain)
+  plus career description analysis for production, retrieval, and ML engineering signals.
+  (2) Career Trajectory — product vs consulting company classification, title progression,
+  and role-type analysis. (3) Experience Fit — JD-aligned 5-9 year sweet spot with
+  graduated falloff. (4) Behavioral Signals — Redrob platform engagement (recency,
+  response rate, interview completion, GitHub activity). (5) Logistics — location matching
+  to Noida/Pune/Tier-1 cities, notice period, work mode. (6) Red-flag Gates —
+  honeypot detection (impossible skill/experience claims), keyword-stuffer trap
+  detection (non-tech titles with AI skill lists). Sub-scores combined via
+  weighted sum (tech 40%, career 25%, exp 15%, behavioral 12%, logistics 8%).
+  Pure Python, ~90 seconds on CPU, zero dependencies.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
